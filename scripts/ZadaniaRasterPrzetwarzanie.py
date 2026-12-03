@@ -5,14 +5,24 @@ from rasterio.plot import show
 import random
 
 with rasterio.open("DEM_kotlina_klodzka.tif") as src:
-    dem0 = src.read()
-fig, ax = plt.subplots()
-show(dem0, ax=ax)
+    dem = src.read(1, masked=True)
 
-with rasterio.open("DEM_kotlina_klodzka.tif") as src:
-    dem = src.read(masked=True)
+# Zadanie a
 
-print(mean(random.randint(3600), random.randint(2400)) for v in (0, 3))
-print(mean(random.randint(3600), random.randint(2400)) for v in (0, 30))
-print(mean(random.randint(3600), random.randint(2400)) for v in (0, 300))
-print(mean(random.randint(3600), random.randint(2400)) for v in (0, 3000))
+jeden = np.random.choice(dem.compressed(), size=3, replace=False)
+dwa = np.random.choice(dem.compressed(), size=30, replace=False)
+trzy = np.random.choice(dem.compressed(), size=300, replace=False)
+cztery = np.random.choice(dem.compressed(), size=3000, replace=False)
+print(np.mean(jeden))
+print(np.mean(dwa))
+print(np.mean(trzy))
+print(np.mean(cztery))
+print(np.mean(dem.compressed()))
+
+# Zadania b
+
+max_elev = np.max(dem)
+row, col = np.unravel_index(np.argmax(dem), dem.shape)
+x, y = src.xy(row, col)
+print(x)
+print(y)
