@@ -25,9 +25,7 @@ def save_data():
         data = layer.read()
         with rasterio.open(path, "w", **profile) as dst:
             dst.write(data)
-
-        messagebox.showinfo("Zapisano plik", "Warstwę rastrową zapisano poprawnie.")
     except Exception:
         messagebox.showwarning(
-            "Błąd zapisu", "Nie udało się zapisać warstwy rastrowej."
+            "Błąd", "Nie udało się zapisać warstwy rastrowej."
 	)
