@@ -19,10 +19,22 @@ print(np.mean(trzy))
 print(np.mean(cztery))
 print(np.mean(dem.compressed()))
 
-# Zadania b
+# Zadanie b
 
 max_elev = np.max(dem)
 row, col = np.unravel_index(np.argmax(dem), dem.shape)
 x, y = src.xy(row, col)
 print(x)
 print(y)
+
+# Zadanie c
+
+rows, cols = np.ma.where(dem > 1000)
+min_row, max_row = np.min(rows), np.max(rows)
+print(min_row, max_row)
+min_col, max_col = np.min(cols), np.max(cols)
+print(min_col, max_col)
+min_x, max_y = src.xy(min_row, min_col)
+print(min_x, max_y)
+max_x, min_y = src.xy(max_row, max_col)
+print(max_x, min_y)
