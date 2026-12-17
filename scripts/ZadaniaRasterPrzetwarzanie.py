@@ -3,6 +3,13 @@ import numpy as np
 import matplotlib.pyplot as plt
 from rasterio.plot import show
 import random
+from PIL import Image
+import os
+import sys
+proj_path = os.path.join(sys.prefix, "Lib", "site-packages", "rasterio", "proj_data")
+os.environ["PROJ_LIB"] = proj_path
+os.environ["PROJ_DATA"] = proj_path
+from rasterio.transform import from_bounds
 
 with rasterio.open("DEM_kotlina_klodzka.tif") as src:
     dem = src.read(1, masked=True)
@@ -38,3 +45,41 @@ min_x, max_y = src.xy(min_row, min_col)
 print(min_x, max_y)
 max_x, min_y = src.xy(max_row, max_col)
 print(max_x, min_y)
+
+# Zadanie d
+
+with rasterio.open("Zrzut_ekranu_siatki.png") as src:
+    image = src.read()
+    image = image[:3]
+    height = src.height
+    width = src.width
+    left = 21 + 37/60
+    bottom = 53 + 26/60
+    right = 23 + 18/60
+    top = 54
+    transform = from_bounds(
+        left,
+        bottom,
+        right,
+        top,
+        width,
+        height
+    )
+    print(transform.a)
+    print(transform.b)
+    print(transform.c)
+    print(transform.d)
+    print(transform.e)
+    print(transform.f)
+with rasterio.open(
+    "siatka_georef.tif",
+    "w",
+    driver="GTiff",
+    height=height,
+    width=width,
+    count=3,
+    dtype=image.dtype,
+    crs="EPSG:4326",
+    transform=transform
+) as dst:
+    dst.write(image)
