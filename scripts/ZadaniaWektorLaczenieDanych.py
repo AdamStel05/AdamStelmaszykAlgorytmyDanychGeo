@@ -10,7 +10,8 @@ print(two_continents)
 
 # Zadanie b
 
-
+lakes = gpd.read_file("hj1.geojson")
+ChinyMongolia = countries[countries["nazwa"] == "Chiny", "Mongolia"]
 
 # Zadanie c
 
